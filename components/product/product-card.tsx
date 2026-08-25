@@ -18,9 +18,14 @@ import { cn } from "@/lib/utils";
 interface ProductCardProps {
   product: Product;
   className?: string;
+  featured?: boolean;
 }
 
-export const ProductCard = memo(function ProductCard({ product, className }: ProductCardProps) {
+export const ProductCard = memo(function ProductCard({
+  product,
+  className,
+  featured = false,
+}: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [quickViewOpen, setQuickViewOpen] = useState(false);
   const [added, setAdded] = useState(false);
@@ -46,9 +51,13 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
-        whileHover={{ y: -4 }}
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted shadow-sm transition-shadow duration-300 group-hover:shadow-lg">
+        <div
+          className={cn(
+            "relative overflow-hidden border border-border bg-muted",
+            featured ? "aspect-[4/3] md:aspect-[16/11]" : "aspect-[4/5]"
+          )}
+        >
           <Link href={`/product/${product.slug}`} className="block h-full w-full">
             <Image
               src={product.images[0]}
@@ -56,10 +65,11 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
               fill
               loading="lazy"
               className={cn(
-                "object-cover transition-all duration-500",
-                isHovered && product.images[1] ? "opacity-0 scale-105" : "opacity-100"
+                "object-cover transition-transform duration-700",
+                isHovered ? "scale-105" : "scale-100",
+                isHovered && product.images[1] ? "opacity-0" : "opacity-100"
               )}
-              sizes="(max-width: 768px) 50vw, 25vw"
+              sizes={featured ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
             />
             {product.images[1] && (
               <Image
@@ -68,21 +78,21 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
                 fill
                 loading="lazy"
                 className={cn(
-                  "object-cover transition-all duration-500",
-                  isHovered ? "opacity-100 scale-105" : "opacity-0"
+                  "object-cover transition-all duration-700",
+                  isHovered ? "scale-105 opacity-100" : "scale-100 opacity-0"
                 )}
-                sizes="(max-width: 768px) 50vw, 25vw"
+                sizes={featured ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, 25vw"}
               />
             )}
           </Link>
 
           {hasDiscount && (
-            <Badge variant="sale" className="absolute left-3 top-3">
+            <Badge variant="sale" className="absolute left-3 top-3 rounded-none">
               -{discountPercent}%
             </Badge>
           )}
           {product.badge && !hasDiscount && (
-            <Badge variant="sale" className="absolute left-3 top-3">
+            <Badge variant="sale" className="absolute left-3 top-3 rounded-none">
               {product.badge}
             </Badge>
           )}
@@ -91,7 +101,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
             <Button
               variant="secondary"
               size="icon"
-              className="h-9 w-9 rounded-full shadow-sm transition-transform hover:scale-110"
+              className="h-9 w-9 rounded-sm shadow-none"
               onClick={() => toggleWishlist(product.id)}
               aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
             >
@@ -100,7 +110,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
             <Button
               variant="secondary"
               size="icon"
-              className="h-9 w-9 rounded-full shadow-sm transition-transform hover:scale-110"
+              className="h-9 w-9 rounded-sm shadow-none"
               onClick={() => setQuickViewOpen(true)}
               aria-label="Quick view"
             >
@@ -109,15 +119,11 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
           </div>
 
           <div className="absolute bottom-0 left-0 right-0 translate-y-full p-3 transition-transform duration-300 group-hover:translate-y-0 max-sm:translate-y-0">
-            <Button
-              className="w-full transition-all max-sm:opacity-100"
-              size="sm"
-              onClick={handleAddToCart}
-            >
+            <Button className="w-full rounded-sm" size="sm" onClick={handleAddToCart}>
               {added ? (
                 <>
                   <Check className="h-4 w-4" />
-                  Added!
+                  Added
                 </>
               ) : (
                 <>
@@ -131,13 +137,12 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
 
         <div className="mt-4 flex flex-1 flex-col gap-1.5">
           <Link href={`/product/${product.slug}`}>
-            <h3 className="text-sm font-medium leading-snug text-foreground transition-colors hover:text-primary line-clamp-2">
+            <h3 className="font-[family-name:var(--font-dm-sans)] text-sm font-medium leading-snug text-foreground transition-colors hover:text-accent line-clamp-2">
               {product.name}
             </h3>
           </Link>
-          <p className="text-xs text-muted-foreground">{product.category}</p>
           <StarRating rating={product.rating} reviews={product.reviews} />
-          <div className="mt-auto flex items-center gap-2">
+          <div className="mt-auto flex items-center gap-2 pt-1">
             {hasDiscount ? (
               <>
                 <span className="text-sm font-semibold text-accent">{formatPrice(product.salePrice!)}</span>

@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #1f2937;
-  --primary: #7c3aed;
+  --background: #f8f7f4;
+  --foreground: #202020;
+  --primary: #161616;
   --primary-foreground: #ffffff;
-  --accent: #f59e0b;
+  --secondary: #384b5a;
+  --secondary-foreground: #ffffff;
+  --accent: #b85c38;
   --accent-foreground: #ffffff;
-  --pink: #ec4899;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
-  --border: #e5e7eb;
-  --ring: #7c3aed;
+  --highlight: #c9a66b;
+  --highlight-foreground: #161616;
+  --muted: #f0eeea;
+  --muted-foreground: #737373;
+  --border: #dcdad5;
+  --ring: #384b5a;
   --card: #ffffff;
-  --radius: 12px;
+  --radius: 2px;
 }
 
 @theme inline {
@@ -21,23 +24,41 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-pink: var(--pink);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-card: var(--card);
   --font-sans: var(--font-inter);
-  --radius-lg: 12px;
-  --radius-xl: 12px;
+  --font-display: var(--font-playfair);
+  --font-heading: var(--font-dm-sans);
+  --radius-lg: 2px;
+  --radius-xl: 2px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+}
+
+.font-heading,
+nav,
+.nav-heading {
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
 }
 
 @keyframes accordion-down {
@@ -68,4 +89,18 @@ html {
 
 body {
   overflow-x: hidden;
+}
+
+/* Subtle scrollbar for category index rails */
+.editorial-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.editorial-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
 }

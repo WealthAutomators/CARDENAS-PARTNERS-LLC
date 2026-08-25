@@ -4,61 +4,71 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { heroSlides } from "@/data/homepage";
-import { company } from "@/data/company";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { Carousel } from "@/components/ui/carousel";
 
 export function HeroBanner() {
+  const slide = heroSlides[0];
+
   return (
-    <section className="relative border-b border-border">
-      <Carousel autoplay showDots showArrows className="w-full">
-        {heroSlides.map((slide) => (
-          <div key={slide.id} className="relative aspect-[16/6] min-h-[480px] w-full md:min-h-[560px] lg:aspect-[16/5]">
-            <Image
-              src={slide.image}
-              alt={slide.headline}
-              fill
-              className="object-cover"
-              priority={slide.id === "1"}
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/50 via-primary/30 to-transparent" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,158,11,0.12),transparent_55%)]" />
-            <Container className="relative flex h-full items-center">
-              <motion.div
-                className="max-w-xl text-white"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-              >
-                <span className="inline-block rounded-full bg-accent/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
-                  {company.name}
-                </span>
-                <h1 className="mt-3 text-2xl font-bold leading-tight sm:text-3xl md:text-4xl lg:text-[2.75rem]">
-                  {slide.headline}
-                </h1>
-                <p className="mt-2 max-w-md text-sm text-white/85 sm:text-base">{slide.description}</p>
-                <div className="mt-4 flex flex-wrap gap-2.5">
-                  <Button asChild size="default" className="bg-white text-primary hover:bg-accent hover:text-white">
-                    <Link href={slide.ctaLink}>{slide.ctaText}</Link>
-                  </Button>
-                  {slide.secondaryCtaText && slide.secondaryCtaLink && (
-                    <Button
-                      asChild
-                      size="default"
-                      variant="outline"
-                      className="border-white/40 bg-transparent text-white hover:bg-white/15 hover:text-white"
-                    >
-                      <Link href={slide.secondaryCtaLink}>{slide.secondaryCtaText}</Link>
-                    </Button>
-                  )}
-                </div>
-              </motion.div>
-            </Container>
-          </div>
-        ))}
-      </Carousel>
+    <section className="relative overflow-hidden border-b border-border bg-background">
+      <Container className="py-10 md:py-14 lg:py-16">
+        <div className="relative grid items-end gap-8 lg:grid-cols-12 lg:gap-6">
+          <motion.div
+            className="relative z-10 lg:col-span-5 lg:pb-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="font-[family-name:var(--font-dm-sans)] text-[11px] font-medium uppercase tracking-[0.28em] text-muted-foreground">
+              CARDENAS / ISSUE 01
+            </p>
+            <h1 className="mt-5 font-display text-5xl font-medium leading-[0.95] tracking-tight text-primary sm:text-6xl lg:text-7xl">
+              {slide.headline}
+            </h1>
+            <p className="mt-4 font-[family-name:var(--font-dm-sans)] text-xs font-medium uppercase tracking-[0.2em] text-secondary">
+              A CURATED COLLECTION FOR EVERYDAY LIVING.
+            </p>
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground md:text-[15px]">
+              {slide.description}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" variant="default">
+                <Link href={slide.ctaLink}>{slide.ctaText}</Link>
+              </Button>
+              {slide.secondaryCtaText && slide.secondaryCtaLink && (
+                <Button asChild size="lg" variant="outline">
+                  <Link href={slide.secondaryCtaLink}>{slide.secondaryCtaText}</Link>
+                </Button>
+              )}
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="relative lg:col-span-7"
+            initial={{ opacity: 0, scale: 1.02 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+          >
+            <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[5/4] lg:aspect-[16/11]">
+              <Image
+                src={slide.image}
+                alt={slide.headline}
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 60vw"
+              />
+            </div>
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -left-2 top-1/4 hidden origin-left -rotate-90 font-[family-name:var(--font-dm-sans)] text-[10px] font-medium uppercase tracking-[0.35em] text-muted-foreground lg:block"
+            >
+              Everyday · Curated · Living
+            </div>
+          </motion.div>
+        </div>
+      </Container>
     </section>
   );
 }

@@ -8,21 +8,26 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "1",
     image: "/hero/hero-1.jpg",
-    headline: "Everything Your Home Needs, All in One Place.",
+    headline: "MORE TO DISCOVER.",
     description:
-      "Shop electronics, home essentials, toys, beauty products, kitchen accessories and more at prices you'll love.",
-    ctaText: "Shop Collection",
+      "Explore practical essentials, thoughtful upgrades and unexpected finds selected for modern everyday life.",
+    ctaText: "SHOP THE COLLECTION",
     ctaLink: "/shop",
-    secondaryCtaText: "Today's Deals",
-    secondaryCtaLink: "/shop?sale=true",
+    secondaryCtaText: "EXPLORE NEW ARRIVALS",
+    secondaryCtaLink: "/new-arrivals",
   },
 ];
+
+export const editorialIntro = {
+  heading: "GOOD THINGS,\nWELL CHOSEN.",
+  text: "From everyday essentials to unexpected upgrades, Cardenas Partners brings together products designed to make everyday life a little better.",
+};
 
 export const features: Feature[] = [
   {
     id: "1",
     icon: "truck",
-    title: "Fast Shipping",
+    title: "Considered Shipping",
     description: "Free shipping on orders over $75. Delivered in 3–5 business days.",
   },
   {
@@ -41,105 +46,131 @@ export const features: Feature[] = [
     id: "4",
     icon: "headphones",
     title: "Customer Support",
-    description: "Our friendly team is available Mon–Fri to help with orders and questions.",
+    description: "Our team is available Mon–Fri to help with orders and questions.",
   },
   {
     id: "5",
     icon: "star",
-    title: "Trusted Quality",
-    description: "Every product is carefully selected for quality, value, and reliability.",
+    title: "Curated Quality",
+    description: "Every product is selected for usefulness, design, and everyday value.",
   },
 ];
 
 export const dealsEndTime = new Date(Date.now() + 1000 * 60 * 60 * 18).toISOString();
 
 export const homepageDealsSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
-  "air-fryer",
-  "dog-bed",
+  "stoneware-dinner-set",
+  "slim-power-bank",
   "bath-towel-set",
-  "sunglasses-classic",
+  "facial-gua-sha-set",
+  "ceramic-accent-lamp",
+  "packing-cubes-set",
 ] as const;
 
 export const homepageBestsellerSlugs = [
-  "wireless-earbuds",
-  "bluetooth-speaker",
-  "bath-towel-set",
-  "yoga-mat",
-  "kids-learning-tablet",
-  "coffee-grinder",
-  "dog-bed",
   "electric-kettle",
+  "yoga-mat",
+  "dog-bed",
+  "bath-towel-set",
+  "slim-power-bank",
+  "canvas-market-tote",
+  "stoneware-dinner-set",
+  "trail-daypack",
 ] as const;
 
 export const homepageFeaturedSlugs = [
-  "wireless-earbuds",
   "electric-kettle",
-  "bath-towel-set",
-  "kids-learning-tablet",
-  "standing-desk-lamp",
-  "air-fryer",
-  "yoga-mat",
-  "dog-bed",
-  "coffee-grinder",
-  "bluetooth-speaker",
+  "stoneware-dinner-set",
+  "ceramic-accent-lamp",
+  "canvas-market-tote",
 ] as const;
 
 export const homepageNewArrivalSlugs = [
-  "stem-robot-kit",
-  "vitamin-c-serum-set",
-  "baby-monitor",
-  "foam-roller",
+  "digital-picture-frame",
+  "enameled-cast-iron-skillet",
+  "magnetic-building-tiles",
+  "linen-weighted-eye-mask",
+  "packing-cubes-set",
+  "collapsible-camping-lantern",
 ] as const;
+
+export const weeklyEditThemes = [
+  {
+    id: "home",
+    title: "THE HOME EDIT",
+    description: "Quiet upgrades for kitchens, tables, and everyday rituals.",
+    image: "/banners/featured.jpg",
+    productSlugs: ["stoneware-dinner-set", "electric-kettle", "modular-storage-bins"],
+    href: "/categories/home-kitchen",
+  },
+  {
+    id: "work",
+    title: "THE WORK EDIT",
+    description: "Clean desk essentials that keep focus without the noise.",
+    image: "/banners/about.jpg",
+    productSlugs: ["cork-desk-organizer", "usb-c-multiport-hub", "slim-power-bank"],
+    href: "/categories/office-supplies",
+  },
+  {
+    id: "weekend",
+    title: "THE WEEKEND EDIT",
+    description: "Light gear for outdoor days, short trips, and slow mornings.",
+    image: "/banners/promo-1.jpg",
+    productSlugs: ["trail-daypack", "packing-cubes-set", "collapsible-camping-lantern"],
+    href: "/categories/outdoor",
+  },
+] as const;
+
+export const limitedFindSlug = "stoneware-dinner-set";
 
 export const promotionalBanner: PromoBanner = {
   id: "1",
-  title: "Upgrade Your Everyday Living",
+  title: "FOR A LIMITED TIME",
   description:
-    "Discover premium products for every room in your home, from smart electronics to comfortable essentials, all in one place.",
-  buttonText: "Shop Deals",
+    "A refined selection of finds with thoughtful pricing — available while inventory lasts.",
+  buttonText: "Shop Limited Finds",
   buttonLink: "/shop?sale=true",
-  image: "/banners/featured.jpg",
+  image: "/banners/promo-1.jpg",
 };
 
 export const aboutSection = {
-  title: "Shopping Made Easy.",
+  title: "A BETTER WAY TO BROWSE.",
   description:
-    "AAM Partners LLC brings together quality products across multiple categories, helping families find everything they need in one trusted online marketplace. We focus on affordability, reliability, and a smooth shopping experience from browsing to checkout.",
+    "Cardenas Partners brings together practical products, everyday essentials and unexpected finds in one carefully curated marketplace.",
   checklist: [
-    "Wide selection across 12+ categories",
-    "Competitive prices on everyday essentials",
-    "Fast, reliable shipping nationwide",
-    "Dedicated customer support team",
+    "Curated across electronics, home, wellness, travel, and more",
+    "Editorial presentation with practical everyday value",
+    "Reliable shipping and responsive customer care",
+    "A calm shopping experience from browse to checkout",
   ],
-  buttonText: "Learn More About Us",
+  buttonText: "Our Story",
   buttonLink: "/about",
   image: "/banners/about.jpg",
 };
 
 export const featuredCollection = {
-  title: "Featured Products",
-  description:
-    "Hand-picked favorites across electronics, home, beauty, and more — everything you need in one marketplace.",
+  title: "THE CURRENT EDIT",
+  description: "A focused selection of pieces shaping the season.",
   bannerImage: "/banners/featured.jpg",
-  categorySlug: "electronics",
+  categorySlug: "home-kitchen",
 };
 
 export const bestSellerTabs = [
   { label: "All", slug: "all" },
-  { label: "Electronics", slug: "electronics" },
-  { label: "Home & Kitchen", slug: "home-kitchen" },
-  { label: "Beauty", slug: "beauty" },
-  { label: "Sports", slug: "sports-outdoors" },
+  { label: "Home", slug: "home-kitchen" },
+  { label: "Tech", slug: "electronics" },
+  { label: "Wellness", slug: "health-wellness" },
+  { label: "Outdoor", slug: "outdoor" },
 ];
 
 export const newsletter = {
-  title: "Get Exclusive Deals Before Everyone Else",
-  description: "Subscribe for discounts, new arrivals, and weekly offers.",
-  placeholder: "Enter your email address",
+  title: "THE GOOD STUFF, OCCASIONALLY.",
+  description: "New arrivals, thoughtful finds and deals worth knowing about.",
+  placeholder: "Your email address",
   buttonText: "Subscribe",
 };
+
+export const announcementBar = "CURATED FINDS FOR EVERYDAY LIVING.";
 
 export const sortOptions = [
   { value: "featured", label: "Featured" },
