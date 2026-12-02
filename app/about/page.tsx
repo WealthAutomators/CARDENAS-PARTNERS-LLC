@@ -30,7 +30,7 @@ export default function AboutPage() {
               curated marketplace — from home and kitchen to travel, wellness, and tech.
             </p>
             <p className="mt-4">
-              Based in Camas, Washington, we focus on usefulness, design, and everyday value. Every
+              We focus on usefulness, design, and everyday value. Every
               product in our catalog is selected with care, and our team is dedicated to a smooth
               experience from first browse to checkout.
             </p>

@@ -5,13 +5,6 @@ export const company = {
   description:
     "Cardenas Partners brings together practical products, everyday essentials and unexpected finds in one carefully curated marketplace.",
   email: "cadenaspartnersllc1@gmail.com",
-  address: {
-    street: "9120 N HARGRAVE ST",
-    city: "CAMAS",
-    state: "WA",
-    zip: "98607",
-    country: "United States",
-  },
   social: {
     instagram: "https://instagram.com/cardenaspartnersllc",
     facebook: "https://facebook.com/cardenaspartnersllc",
