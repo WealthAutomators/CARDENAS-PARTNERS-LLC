@@ -22,7 +22,7 @@ export const testimonials: Testimonial[] = [
     name: "Priya S.",
     rating: 5,
     text: "Five stars for the Elevated Pet Bowl Stand. Great build quality, and features like the dishwasher-safe bowls work exactly as promised.",
-    location: "Camas, WA",
+    location: "Austin, TX",
     product: "Elevated Pet Bowl Stand",
   },
   {
