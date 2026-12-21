@@ -25,7 +25,6 @@ CARDENAS PARTNERS LLC is a curated general marketplace for everyday living — e
 ## Contact
 
 - **Email:** cadenaspartnersllc1@gmail.com
-- **Address:** 9120 N HARGRAVE ST, CAMAS, WA 98607
 
 ## Scripts
 
